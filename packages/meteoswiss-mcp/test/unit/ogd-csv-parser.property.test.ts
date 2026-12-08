@@ -79,10 +79,7 @@ const plainCell = fc.oneof(
   fc.stringMatching(/^[A-Za-z0-9]{1,10}$/)
 );
 const validCsv = fc
-  .tuple(
-    fc.integer({ min: 1, max: 5 }),
-    fc.integer({ min: 0, max: 8 })
-  )
+  .tuple(fc.integer({ min: 1, max: 5 }), fc.integer({ min: 0, max: 8 }))
   .chain(([cols, rowCount]) =>
     fc.record({
       header: fc.uniqueArray(headerName, { minLength: cols, maxLength: cols }),
@@ -98,9 +95,7 @@ function render(header: string[], rows: string[][], eol: string, bom: boolean): 
 }
 
 function isCsvError(error: unknown): boolean {
-  return (
-    error instanceof Error && typeof (error as Error & { code?: unknown }).code === 'string'
-  );
+  return error instanceof Error && typeof (error as Error & { code?: unknown }).code === 'string';
 }
 
 describe('parseCsv properties', () => {
@@ -267,7 +262,11 @@ describe('forecast path properties', () => {
     fc.assert(
       fc.property(
         fc.array(
-          fc.oneof(fc.constant(''), fc.constant('-'), fc.double({ min: -50, max: 50, noNaN: true }).map((n) => n.toFixed(1))),
+          fc.oneof(
+            fc.constant(''),
+            fc.constant('-'),
+            fc.double({ min: -50, max: 50, noNaN: true }).map((n) => n.toFixed(1))
+          ),
           { minLength: 1, maxLength: 12 }
         ),
         (cells) => {
@@ -279,7 +278,11 @@ describe('forecast path properties', () => {
             '2'
           );
           expect(base.size).toBe(cells.length);
-          for (const [eol, bom] of [['\r\n', false], ['\n', true], ['\r\n', true]] as const) {
+          for (const [eol, bom] of [
+            ['\r\n', false],
+            ['\n', true],
+            ['\r\n', true],
+          ] as const) {
             const other = lookupForecastSeries(
               buildForecastIndex(render(header, rows, eol, bom), 'tre200h0').value,
               '1',

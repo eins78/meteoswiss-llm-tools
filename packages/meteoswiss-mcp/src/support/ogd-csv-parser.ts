@@ -38,6 +38,9 @@ export function parseCsv(csvText: string, filter?: (row: CsvRow) => boolean): Cs
   return records;
 }
 
+/** Plain decimal text: optional sign, digits with optional fraction, optional exponent. */
+const DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+
 /**
  * Parse a numeric value from a CSV cell, returning null for missing data.
  *
@@ -47,10 +50,13 @@ export function parseCsv(csvText: string, filter?: (row: CsvRow) => boolean): Cs
  * `Infinity` JSON-serializes to `null` or trips the SDK's output validation. — FUN-18.
  *
  * @param value - Raw string value from a CSV cell, or null
+ * Only plain decimal text is a number. `Number()` alone would also turn `0x10`, `0b11`, `0o7`, `''`
+ * and whitespace into 16, 3, 7 and 0, so a damaged cell would reach a forecast as a real value.
+ *
  * @returns Parsed finite number, or null if the value is missing or not a finite number
  */
 export function parseNumeric(value: string | null): number | null {
-  if (value === null) return null;
+  if (value === null || !DECIMAL.test(value)) return null;
   const num = Number(value);
   return Number.isFinite(num) ? num : null;
 }
