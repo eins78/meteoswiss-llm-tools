@@ -17,8 +17,8 @@ allowBuilds:
   "@modelcontextprotocol/inspector": true
 # pnpm >= 12: overrides and auditConfig moved here from package.json's `pnpm` field (no longer read)
 overrides:
-  minimatch@<11.0.1: 11.0.1
-  glob@<14.0.2: 14.0.2
+  minimatch@<11.0.8: 11.0.8
+  glob@<14.0.6: 14.0.6
   flatted@<3.4.2: 3.4.4
   picomatch@<2.3.2: 4.0.7
   path-to-regexp@<0.1.13: 8.4.2
@@ -34,7 +34,7 @@ overrides:
   form-data@>=4.0.0 <4.0.6: 4.0.6
   ip-address@<=10.7.3: 10.7.4
   undici@<8.12.2: 8.12.2
-  ws@>=8.0.0 <8.22.0: 8.22.0
+  ws@>=8.0.0 <8.23.0: 8.23.0
   brace-expansion@<1.1.21: 1.1.21
   brace-expansion@>=2.0.0: 5.0.12
   proxy-addr@<2.0.8: 2.0.8
