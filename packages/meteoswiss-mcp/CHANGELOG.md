@@ -1,5 +1,13 @@
 # meteoswiss-mcp
 
+## 4.3.1
+
+Released 2026-12-11
+
+### Patch Changes
+
+- ff8cc5a: A forecast or measurement cell that is not plain decimal text (for example `0x10`, `0b11`, `0o7`, or blank) is now treated as missing instead of being read as 16, 3, 7 or 0.
+
 ## 4.3.0
 
 Released 2026-11-17
