@@ -41,7 +41,7 @@ Today `## Plot Config` in `CLAUDE.md` holds only branch prefixes and plan folder
 ### Open Points
 
 - [ ] `[task-plot-config-keys]` Exact key names for review channel, merger and notify command, from the Plot docs.
-- [ ] `[task-ruleset-ids]` Integration ids of the required checks and of `plot/review`, for the ruleset spec.
+- [x] `[task-ruleset-ids]` Integration ids of the required checks and of `plot/review`, for the ruleset spec.
 - [ ] `[question-draft-plans-no-link]` Whether the reconcile scan accepts four unlinked Draft plans as "index drift" only (expected: yes).
 
 ## Slices
