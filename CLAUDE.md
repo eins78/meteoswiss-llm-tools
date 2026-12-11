@@ -347,6 +347,7 @@ For a **skill-facing change** (anything under `packages/meteoswiss-skills/`), ad
 - **Writer app:** 5824632
 - **Merger app:** 5824625
 - **Auto-review:** true
+- **Review required since:** 2026-12-11
 
 ## Content Guidelines
 
