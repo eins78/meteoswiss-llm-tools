@@ -75,10 +75,15 @@ describe('parseNumeric', () => {
     expect(parseNumeric('abc')).toBeNull();
   });
 
-  it('should coerce empty string to 0 (callers pass null for missing values)', () => {
-    // parseCsv converts empty strings to null before calling parseNumeric,
-    // so in practice parseNumeric never receives '' from the pipeline
-    expect(parseNumeric('')).toBe(0);
+  it('should return null for empty or blank text, not 0', () => {
+    expect(parseNumeric('')).toBeNull();
+    expect(parseNumeric('  ')).toBeNull();
+  });
+
+  it('should return null for radix-prefixed text that Number() would accept', () => {
+    expect(parseNumeric('0x10')).toBeNull();
+    expect(parseNumeric('0b11')).toBeNull();
+    expect(parseNumeric('0o7')).toBeNull();
   });
 
   it('should return null for null input', () => {
