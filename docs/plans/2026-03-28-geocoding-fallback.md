@@ -65,3 +65,7 @@ No schema changes. No new tools. The existing `meteoswissCurrentWeather`, `meteo
 - "8001" still works via existing postal code lookup (no regression)
 - "SMA" still works via existing abbreviation lookup (no regression)
 - Invalid queries like "Atlantis" still produce clear errors
+
+## Notes
+
+- Shipped before Plot was adopted, in meteoswiss-mcp v2.0.0 (2026-03-29): commit fb73ddf "F: Add geocoding fallback and coordinate-based station lookup" (plan PR #37). `State:` was never advanced; recorded here, without a lifecycle write, by the 2026-12-11 factory setup (plan `meteo-factory`).

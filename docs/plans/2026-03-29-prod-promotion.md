@@ -339,3 +339,5 @@ Search for `mcp-server-meteoswiss` on Google and GitHub. Update or notify mainta
 
 - RC tags (v2.0.0-rc.1 through rc.3) stay as historical markers
 - MCP tool names keep the `meteoswiss` prefix (no breaking API changes)
+
+- Shipped before Plot was adopted, in meteoswiss-mcp v2.0.0 (2026-03-29): commit d6b1c62 "Prod promotion: monorepo, rename, docs overhaul (#43)" (plan PR #42). `State:` was never advanced; recorded here, without a lifecycle write, by the 2026-12-11 factory setup (plan `meteo-factory`).
