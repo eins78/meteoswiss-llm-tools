@@ -4,11 +4,12 @@
 
 ## Status
 
-- **State:** Approved
+- **State:** Delivered
 - **Type:** infra
 - **Review:** pr
 - **Impl:** own branches
 - **Approved:** 2026-12-11, Max Albrecht, plan-PR #205 merged
+- **Delivered:** 2026-12-11
 
 ## Changelog
 
