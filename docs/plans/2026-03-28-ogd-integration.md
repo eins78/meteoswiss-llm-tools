@@ -375,3 +375,7 @@ All tool responses include `source: 'MeteoSwiss OGD'` to satisfy CC BY 4.0 requi
 - MCP resources for station metadata (static data, loaded once)
 - Radar data visualization via image URLs
 - Nowcasting (MeteoSwiss status: "planning pending")
+
+## Notes
+
+- Shipped before Plot was adopted, in meteoswiss-mcp v2.0.0 (2026-03-29): PR #33 (merge 075d14b, "feature/ogd-local-forecast"; plan PR #31). `State:` was never advanced; recorded here, without a lifecycle write, by the 2026-12-11 factory setup (plan `meteo-factory`).

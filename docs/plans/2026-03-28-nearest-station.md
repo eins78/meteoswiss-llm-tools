@@ -73,3 +73,7 @@ This plan shares the haversine utility. If geocoding-fallback is implemented fir
 - Response includes `location.municipality` and `location.canton`
 - Coordinates outside Switzerland bounds rejected with clear error
 - Existing name-based queries still work (no regression)
+
+## Notes
+
+- Shipped before Plot was adopted, in meteoswiss-mcp v2.0.0 (2026-03-29): commit fb73ddf "F: Add geocoding fallback and coordinate-based station lookup" (coordinate lookup, plan PR #38). `State:` was never advanced; recorded here, without a lifecycle write, by the 2026-12-11 factory setup (plan `meteo-factory`).
