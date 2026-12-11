@@ -343,6 +343,10 @@ For a **skill-facing change** (anything under `packages/meteoswiss-skills/`), ad
 - **Plan directory:** docs/plans/
 - **Active index:** docs/plans/active/
 - **Delivered index:** docs/plans/delivered/
+- **Review app:** 5824599
+- **Writer app:** 5824632
+- **Merger app:** 5824625
+- **Auto-review:** true
 
 ## Content Guidelines
 

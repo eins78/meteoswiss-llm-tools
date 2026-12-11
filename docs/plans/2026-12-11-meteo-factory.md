@@ -54,5 +54,4 @@ The plan PR itself (`infra/meteo-factory`) carries the plan and the retro notes 
 
 ## Notes
 
-- Plot gaps found on the way: no end state for plans shipped before adoption; the approve writer cannot record a retro approval honestly; `/plot-reject` does not fit Draft plans.
 - Public repo: this plan names no host, secret or private infrastructure.
