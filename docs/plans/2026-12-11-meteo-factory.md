@@ -7,7 +7,7 @@
 - **State:** Draft
 - **Type:** infra
 - **Review:** pr
-- **Impl:** same branch
+- **Impl:** own branches
 
 ## Changelog
 
@@ -24,7 +24,7 @@ Today `## Plot Config` in `CLAUDE.md` holds only branch prefixes and plan folder
 ### Approach
 
 1. **Retro-close the four plans, without touching `State:`.** `/plot-approve` refuses old-format plans and records a git identity as approver; `/plot-reject` reverses a Delivered plan and pushes straight to `main`; Plot has no "shipped before adoption" end state. So each plan gets a Notes line naming the release and commit, and its `docs/plans/active/` link is removed. A plan with no link is only a convenience finding in the reconcile scan.
-2. **Upgrade `## Plot Config`** (review channel, auto-review, merger, notify command). Keys are taken from the installed Plot version's documentation, in a second commit of this PR.
+2. **Upgrade `## Plot Config`** (review channel, auto-review, merger, notify command). Keys are taken from the installed Plot version's documentation, 
 3. **Ruleset spec** (a GitHub setting, applied by a person, not by this PR): replaces classic branch protection rule on `main`. Required checks: Lint, Build & Test; Security & Dependency Check; Docker Build Test; Skill Validation; Test on Node 22; Test on Node 24; plus `plot/review`. The classic rule is deleted only after the ruleset is active and a test PR has merged under it.
 4. **Fleet**: start at most two agents with `plot-fleetctl.sh` after this plan is merged.
 
@@ -45,9 +45,11 @@ Today `## Plot Config` in `CLAUDE.md` holds only branch prefixes and plan folder
 
 ## Slices
 
-### Factory setup (Branch: infra/meteo-factory)
+### Plot Config (Branch: infra/meteo-factory-config)
 
-- `infra/meteo-factory` — Plot Config upgrade, notes on four pre-adoption plans, links removed
+- `infra/meteo-factory-config` — the `## Plot Config` upgrade; then `Review required since` once the ruleset is live
+
+The plan PR itself (`infra/meteo-factory`) carries the plan and the retro notes on four pre-adoption plans; merging it is the approval.
 
 ## Notes
 
